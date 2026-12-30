@@ -1,36 +1,20 @@
-import React from 'react';
-import RainAnimation from '../background/RainAnimation';
-import './Contact.css';
-import BackButton from '../components/BackButton';
+import { FaEnvelope } from 'react-icons/fa6';
 
-const Contact: React.FC = () => {
+export default function Contact() {
   return (
-    <div className="contact-page">
-      <RainAnimation />
-      <BackButton />
-
-      <div className="contact-content">
-        <h1>CONTACT</h1>
-            <p>If you wish to get in touch with us
-                please send an email to <a href="mailto:kudreband@gmail.com
-                ">kudreband@gmail.com </a>
-            </p>
-
-            <div className="contact-img-container">
-                <img
-                    src="/assets/band-images/jacksonandjames-600.webp"
-                    srcSet="/assets/band-images/jacksonandjames-600.webp 600w, /assets/band-images/jacksonandjames-1200.webp 1200w"
-                    sizes="(max-width: 864px) 45vw, 372px"
-                    alt="Kudre Band"
-                    className="central-image"
-                    loading="lazy"
-                    decoding="async"
-                />
-            </div>
-
-          </div>
+    <div className="wrap inner-page">
+      <h1>Contact</h1>
+      <div className="feature">
+        <img src="/assets/band-images/jacksonandjames-600.webp"
+          srcSet="/assets/band-images/jacksonandjames-600.webp 600w, /assets/band-images/jacksonandjames-1200.webp 1200w"
+          sizes="(max-width: 720px) 85vw, 400px" width="600" height="900" alt="Jackson and James" />
+        <div>
+          <p>Get in touch with the band</p>
+          <a className="button" href="mailto:kudreband@gmail.com">
+            <FaEnvelope aria-hidden="true" /> kudreband@gmail.com
+          </a>
         </div>
+      </div>
+    </div>
   );
-};
-
-export default Contact;
+}

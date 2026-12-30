@@ -1,13 +1,82 @@
-:root {
-  font-family: 'Bebas Neue', sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-  color: rgba(255, 255, 255, 0.87);
+@import '@fontsource/playfair-display-sc/latin-400.css';
+@import '@fontsource/playfair-display-sc/latin-700.css';
+@import '@fontsource/playfair-display-sc/latin-900.css';
 
+:root {
+  --ink: #141311;
+  --paper: #f6efdf;
+  --red: #ff302b;
+  --typeface: 'Playfair Display SC', Georgia, serif;
+  --paper-height: clamp(190px, 22vw, 320px);
+  --tear-depth: calc(var(--paper-height) * -.15);
+  --newsprint: url('/assets/band-misc/newsprint.webp') center bottom / 100% var(--paper-height) no-repeat;
+  --header-height: clamp(88px, 8vw, 116px);
+  color: var(--ink);
+  background: var(--paper);
+  font: 18px/1.55 var(--typeface);
+  scroll-padding-top: var(--header-height);
+  -webkit-font-smoothing: antialiased;
 }
 
-body {
-  margin: 0;
-  min-width: 320px;
-  min-height: 100vh;
+* { box-sizing: border-box; }
+body, h1, h2, p { margin: 0; }
+img { display: block; max-width: 100%; height: auto; }
+button, a { color: inherit; }
+a { text-decoration: none; }
+button {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid #1876ca;
+  outline-offset: 4px;
+}
+
+h1, h2 {
+  font: 900 clamp(2.15rem, 4.6vw, 4.8rem)/1.08 var(--typeface);
+  text-transform: uppercase;
+}
+
+.wrap {
+  width: min(86%, 1240px);
+  margin-inline: auto;
+}
+
+.button, .watch-link, .section-heading a, .player-controls a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .75em;
+  white-space: nowrap;
+  text-transform: uppercase;
+  font: 700 1rem/1.15 var(--typeface);
+  letter-spacing: .015em;
+}
+
+.button {
+  color: var(--ink);
+  background: var(--red);
+  padding: .95em 1.25em;
+  transition: background .15s, transform .15s;
+}
+
+.button:hover { background: var(--paper); transform: rotate(-2deg); }
+
+@media (max-width: 720px) {
+  :root { --header-height: 74px; }
+  .wrap { width: 90%; }
+  .button, .watch-link { font-size: .85rem; }
+}
+
+@media (max-width: 370px) {
+  .button, .watch-link { font-size: .75rem; gap: .55em; }
+  .button { padding-inline: .85em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
 }

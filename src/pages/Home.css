@@ -1,223 +1,139 @@
-.home-page {
-  min-height: 100vh;
-  color: white;
-  font-family: 'Bebas Neue', sans-serif;
-  display: flex;
-  flex-direction: column; /* Stack children vertically */
-  justify-content: center; /* Center vertically */
-  align-items: center; /* Center horizontally */
-  text-align: center;
-  box-sizing: border-box; /* Prevent padding from affecting dimensions */
-}
-
-.header_logo img {
-  padding-top: 20px;
-  max-width: 34%;
-}
-
-.h1 {
-  align-items: center;
-  flex-direction: column;
-  text-align: center;
-  justify-content: center;
-}
-
-  .social-links {
-    display: flex;
-    justify-content: center;
-    gap: 2rem;
-    margin: 1rem 0;
-  }
-  
-  .social-icon {
-    color: #ff0000;
-    font-size: 2.5rem;
-    transition: transform 0.3s ease;
-  }
-  
-  .social-icon:hover {
-    transform: scale(1.2);
-    color: #ff0000;
-    }
-  
-  
-  #title {
-    font-size: 6rem;
-    letter-spacing: 0.5em;
-  }
-  
-  .content {
-    display: flex;
-    flex-wrap: wrap; /* Allow wrapping on small screens */
-    justify-content: center; /* Center horizontally */
-    gap: 1.5rem; /* Space between buttons */
-    width: 100%;
-    max-width: 800px; /* Optional for larger layouts */
-}
-
-  
-
-.box-1 {
-  flex: 1 1 200px; /* Flexible size: minimum 200px width */
-  max-width: 300px; /* Limit the maximum width */
-  text-align: center; /* Center the content inside */
-}
-
-.btn {
+.release {
   position: relative;
-  display: block;
-  text-decoration: none;
-  line-height: 40px;
-  font-size: 1.5rem;
-  border: 4px solid black; /* Thick black border */
-  background: white; /* Plain white background */
-  color: black; /* Black text for contrast */
-  transition: background 0.5s cubic-bezier(0.4,0,0.2,1), color 0.5s cubic-bezier(0.4,0,0.2,1), border-color 0.5s cubic-bezier(0.4,0,0.2,1);
-  text-align: center;
-  padding: 0.5rem 0;
+  isolation: isolate;
   overflow: hidden;
+  color: var(--paper);
+  background: #0b0b0b;
 }
 
-.btn:hover {
-  background: #000000; /* Pink background on hover */
-  color: white; /* White text on pink */
-  border-color: #000000; /* Optional: border turns pink too */
+.release::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: url('/assets/band-images/twopalmsaudience-1200.webp') center 36% / cover;
+  filter: grayscale(1) contrast(1.22) brightness(1.05);
 }
 
-.btn span {
+.release::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 var(--tear-depth);
+  height: calc(18px - 2 * var(--tear-depth));
+  background: var(--newsprint);
+  mask: var(--newsprint) luminance;
+  pointer-events: none;
+  transform: rotate(180deg);
+}
+
+.release-inner {
+  display: grid;
+  grid-template-columns: 44% 56%;
+  align-items: center;
+  min-height: clamp(490px, 44vw, 710px);
+  padding-block: clamp(3.8rem, 6vw, 6rem);
+}
+
+.release-inner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #09090894, #08080847 48%, #09090988),
+    linear-gradient(0deg, #0009, transparent 45%, #0004);
+}
+
+.release-copy {
   position: relative;
-  z-index: 2;
+  z-index: 1;
 }
 
-.btn:after {
-  display: none; /* Remove the old pseudo-element effect */
+.release-label {
+  display: inline-block;
+  font: 700 clamp(.95rem, 1.4vw, 1.25rem)/1.2 var(--typeface);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: .34em .75em .4em;
+  color: var(--ink);
+  background: var(--paper) url('/assets/band-misc/newsprint.webp') center 25% / 650px;
+  transform: rotate(-5deg);
+  clip-path: polygon(0 8%, 13% 2%, 33% 7%, 56% 0, 74% 5%, 89% 0, 100% 6%, 98% 38%, 100% 92%, 91% 100%, 73% 96%, 61% 100%, 40% 94%, 16% 100%, 1% 95%);
 }
 
-.btn:hover:after {
-    width: 100%; /* Expand to full button width */
-}
-  
-  .bio {
-    max-width: 800px;
-    line-height: 1.6;
-    font-size: 1.4rem;
-    background-color: #000000;
-    padding: 1rem;
-  }
-  
-  .embedded-video {
-    margin: 3rem auto;
-    width: 100%; /* Use full width */
-    max-width: 700px; /* Allow it to be larger on wide screens */
-    aspect-ratio: 16/9;
+.release h1 {
+  width: fit-content;
+  font-size: min(13.5vw, 195px);
+  line-height: 1.12;
+  letter-spacing: -.045em;
+  transform: rotate(-4deg);
+  margin: .07em 0 .15em -.025em;
+  text-shadow: 3px 4px #0004;
 }
 
-.embedded-video iframe {
-    width: 100%;
-    height: 100%;
-    border: none; /* Remove border if present */
+.release-actions { display: flex; align-items: center; gap: clamp(1rem, 3vw, 2.8rem); }
+.watch-link { min-height: 48px; }
+.watch-link:hover { color: var(--red); }
+
+.record {
+  position: relative;
+  width: 96%;
+  margin-left: 2%;
+  transform: rotate(-6deg);
+  filter: drop-shadow(0 15px 16px #0009);
 }
 
-  .new-release {
-    margin: 4rem auto;
-    max-width: 800px;
-    background: rgba(0, 0, 0, 0.7);
-    padding: 2rem;
-    border-radius: 10px;
-  }
-  
-  .new-release h2 {
-    font-size: 2.5rem;
-    margin-bottom: 1rem;
-  }
-  
-  .center-image {
-    max-width: 100%;
-    height: auto;
-    margin: 2rem 0;
-    border-radius: 5px;
-  }
-  
-  .img-container {
-    margin: 3rem auto;
-    max-width: 800px;
-  }
-  
-  .central-image {
-    max-width: 100%;
-    height: auto;
-    border-radius: 5px;
-  }
-  
-  /* Animations */
-  .fadeIn {
-    animation: fadeIn 2s ease-in;
-  }
-  
-  .slideIn {
-    animation: slideIn 1s ease-out;
-  }
-  
-  @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-  
-  @keyframes slideIn {
-    from {
-      transform: translateY(20px);
-      opacity: 0;
-    }
-    to {
-      transform: translateY(0);
-      opacity: 1;
-    }
-  }
-  
-  /* Responsive Design */
-  @media (max-width: 768px) {
-    #title {
-      font-size: 4rem;
-      letter-spacing: 0.3em;
-    }
-  
-    .bio {
-      font-size: 1.2rem;
-      padding: 0 1rem;
-      padding-top: 1rem;
-    }
-  
-    .social-links {
-      gap: 1rem;
-    }
-  
-    .new-release {
-      margin: 2rem 1rem;
-    }
+.record img {
+  position: relative;
+  width: 66%;
+  box-shadow: 4px 6px 10px #0009, inset 0 0 1px white;
+}
 
-    .header_logo img {
-      padding-top: 20px;
-      max-width: 40%;
-      padding-bottom: 10px;
-    }
+.vinyl {
+  position: absolute;
+  right: 0;
+  top: 1%;
+  width: 65%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px #ffffff40, 0 0 0 1px #111;
+  background:
+    radial-gradient(circle, #131313 0 1.6%, #eee 1.7% 2%, #e42924 2.1% 16%, #cb211f 16.2% 16.6%, #ff302b 16.8% 19%, #101010 19.2% 20%, transparent 20.2%),
+    repeating-radial-gradient(circle, transparent 0 2px, #ffffff15 2.5px, #0007 3px, transparent 4px),
+    radial-gradient(circle, transparent 29%, #1118 29.5% 30%, transparent 30.5% 39%, #1118 39.5% 40%, transparent 40.5% 47%, #1119 47.3% 48%, transparent 48.5%),
+    conic-gradient(from -12deg, #181818, #101010 10%, #484848 14%, #141414 22%, #111 30%, #444 34%, #171717 41%, #0b0b0b 54%, #333 65%, #111 78%, #444 88%, #181818);
+}
 
-    .box-1 {
-      flex: 1 1 200px; /* Flexible size: minimum 200px width */
-      max-width: 200px; /* Limit the maximum width */
-      text-align: center; /* Center the content inside */
-    }
+.band {
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  align-items: center;
+  gap: 8%;
+  border-top: 2px solid;
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+}
 
-    .btn {
-      position: relative; /* Confine pseudo-element to the button */
-      display: block;
-      text-decoration: none;
-      line-height: 20px;
-      font-size: 1.5rem;
-      border: 1px solid white;
-      transition: all 0.35s;
-      text-align: center;
-      padding: 0.5rem 0;
-      overflow: hidden; /* Ensure pseudo-element doesn't overflow */
-    }
+.band p { margin-top: 1rem; font-size: clamp(1rem, 1.5vw, 1.25rem); }
+.band p:last-child { font-weight: bold; }
 
+@media (max-width: 920px) {
+  .release-inner { min-height: 420px; }
+  .release-actions { gap: 1rem; }
+  .release-actions a { font-size: .8rem; }
+  .button { padding-inline: 1rem; }
+}
+
+@media (max-width: 720px) {
+  .release-inner {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 2rem;
+    padding: 2.75rem 0 4rem;
   }
+  .release-copy { text-align: center; }
+  .release h1 { font-size: clamp(85px, 28vw, 150px); margin: .08em auto .16em; }
+  .release-actions { justify-content: center; gap: clamp(.75rem, 5vw, 1.6rem); }
+  .record { width: min(90%, 390px); margin: 0; }
+  .release::before { background-position: 52% center; }
+  .release-inner::before { background: #08080873; }
+  .band { grid-template-columns: 1fr; gap: 1.8rem; }
+}
