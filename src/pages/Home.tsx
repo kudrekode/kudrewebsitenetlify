@@ -4,17 +4,24 @@ import RainAnimation from '../background/RainAnimation';
 import './Home.css';
 import Carousel from '../components/Carousel';
 
+function carouselImage(path: string, largeWidth = 1200) {
+  return {
+    image: `${path}-600.webp`,
+    srcSet: `${path}-600.webp 600w, ${path}-${largeWidth}.webp ${largeWidth}w`,
+  };
+}
+
 const Home: React.FC = () => {
 
     const musicItems = [
         {
-          image: 'assets/music-covers/slvinyl.png',
+          ...carouselImage('/assets/music-covers/slvinyl'),
           title: 'Strawberry Lace',
           description: 'Strawberry Lace is out now!',
           link: 'https://open.spotify.com/track/2hl9RVkwpTpI7eZaHkSKlA'
         },
         {
-            image: 'assets/music-covers/vinylmydesign.png',
+            ...carouselImage('/assets/music-covers/vinylmydesign', 800),
             title: 'My Design',
             description: `Kudre presents "a dynamic trend where technic and body blend together 
               thanks to a good glue made of refined sounds well adapted to the musical 
@@ -23,7 +30,7 @@ const Home: React.FC = () => {
             articleLink: 'https://www.metalmusic.uk/kudre-my-design/' // Added article link
           },
           {
-            image: 'assets/music-covers/pinkfull.png',
+            ...carouselImage('/assets/music-covers/pinkfull'),
             title: 'Pink',
             description: `"Pink" reflects on the themes of 
               mistakes and accountability. With powerful vocals, 
@@ -37,27 +44,27 @@ const Home: React.FC = () => {
     
       const galleryItems = [
         {
-          image: '/assets/band-images/bandpicedit.jpg',
+          ...carouselImage('/assets/band-images/bandpicedit'),
           alt: 'Band Photo'
         },
         {
-          image: '/assets/band-images/twopalmsaudience.jpg',
+          ...carouselImage('/assets/band-images/twopalmsaudience'),
           alt: 'Two Palms Show'
         },
         {
-          image: '/assets/band-images/spotifycover3.png',
+          ...carouselImage('/assets/band-images/spotifycover3'),
           alt: 'Kudre Spotify Cover'
         },
         {
-          image: '/assets/band-images/jacksonandjames.jpg',
+          ...carouselImage('/assets/band-images/jacksonandjames'),
           alt: 'Two Palms Show'
         },
         {
-          image: '/assets/band-images/will.jpg',
+          ...carouselImage('/assets/band-images/will'),
           alt: 'Will Two Palms'
         },
           {
-          image: '/assets/band-images/jackson_james_rehearse.JPG',
+          ...carouselImage('/assets/band-images/jackson_james_rehearse'),
           alt: 'New Cross Rehearsals'
           },
       ];
@@ -71,7 +78,15 @@ const Home: React.FC = () => {
         {/*<h1 id="title" className="fadeIn">KUDRE</h1>*/}
 
         <div className="header_logo">
-          <img src="assets/band-misc/header2.png" alt="Kudre Logo"></img>
+          <img
+            src="/assets/band-misc/header2-600.webp"
+            srcSet="/assets/band-misc/header2-600.webp 600w, /assets/band-misc/header2-1200.webp 1200w"
+            sizes="(max-width: 768px) 40vw, 34vw"
+            width="1212"
+            height="664"
+            alt="Kudre Logo"
+            fetchPriority="high"
+          />
         </div>
 
         <div className="social-links">
@@ -128,6 +143,7 @@ const Home: React.FC = () => {
           <iframe
               src="https://www.youtube.com/embed/WzhgJ2M6JGI"
               title="Kudre Music Video"
+              loading="lazy"
               frameBorder="0"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen>

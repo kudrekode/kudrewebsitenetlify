@@ -4,6 +4,8 @@ import './Carousel.css';
 
 interface CarouselItem {
   image: string;
+  srcSet?: string;
+  alt?: string;
   title?: string;
   description?: string;
   link?: string;
@@ -74,43 +76,46 @@ const Carousel: React.FC<CarouselProps> = ({
         onMouseLeave={handleMouseLeave}
       >
         <div className="carousel-track">
-          {items.map((item, index) => (
-            <div
-              key={index}
-              className={`carousel-slide ${index === selectedIndex ? 'active' : ''}`}
-            >
-              <div className="slide-content">
-                {item.link ? (
-                  <a href={item.link} target="_blank" rel="noopener noreferrer">
-                    {item.image && (
-                      <div className="image-container">
-                        <img src={item.image} alt={item.title || `Slide ${index + 1}`} />
-                      </div>
-                    )}
-                    {item.title && <h3>{item.title}</h3>}
-                    {item.description && <p>{item.description}</p>}
-                  </a>
-                ) : (
-                  <>
-                    {item.image && (
-                      <div className="image-container">
-                        <img src={item.image} alt={item.title || `Slide ${index + 1}`} />
-                      </div>
-                    )}
-                    {item.title && <h3>{item.title}</h3>}
-                    {item.description && <p>{item.description}</p>}
-                  </>
-                )}
-                {item.articleLink && (
-                  <div className="article-link">
-                    <a href={item.articleLink} target="_blank" rel="noopener noreferrer">
-                      Read More
+          {items.map((item, index) => {
+            const content = (
+              <>
+                <div className="image-container">
+                  <img
+                    src={item.image}
+                    srcSet={item.srcSet}
+                    sizes="(max-width: 768px) 70vw, 600px"
+                    alt={item.alt || item.title || `Slide ${index + 1}`}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                {item.title && <h3>{item.title}</h3>}
+                {item.description && <p>{item.description}</p>}
+              </>
+            );
+
+            return (
+              <div
+                key={index}
+                className={`carousel-slide ${index === selectedIndex ? 'active' : ''}`}
+              >
+                <div className="slide-content">
+                  {item.link ? (
+                    <a href={item.link} target="_blank" rel="noopener noreferrer">
+                      {content}
                     </a>
-                  </div>
-                )}
+                  ) : content}
+                  {item.articleLink && (
+                    <div className="article-link">
+                      <a href={item.articleLink} target="_blank" rel="noopener noreferrer">
+                        Read More
+                      </a>
+                    </div>
+                  )}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
 

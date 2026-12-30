@@ -17,7 +17,15 @@ const Contact: React.FC = () => {
             </p>
 
             <div className="contact-img-container">
-                <img src="assets/band-images/jacksonandjames.jpg" alt="Kudre Band" className="central-image" />
+                <img
+                    src="/assets/band-images/jacksonandjames-600.webp"
+                    srcSet="/assets/band-images/jacksonandjames-600.webp 600w, /assets/band-images/jacksonandjames-1200.webp 1200w"
+                    sizes="(max-width: 864px) 45vw, 372px"
+                    alt="Kudre Band"
+                    className="central-image"
+                    loading="lazy"
+                    decoding="async"
+                />
             </div>
 
           </div>

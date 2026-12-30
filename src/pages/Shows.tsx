@@ -19,7 +19,13 @@ const Shows: React.FC = () => {
                 {/*<h4>9th June</h4>*/}
 
                 <a href={"https://link.dice.fm/a9921a0162aa"}>
-                    <img src="assets/temp-images/1.png" alt="Jag Shoes 15th Aug" className="gigs-images"></img>
+                    <img
+                        src="/assets/temp-images/1-400.webp"
+                        alt="Jag Shoes 15th Aug"
+                        className="gigs-images"
+                        loading="lazy"
+                        decoding="async"
+                    />
                 </a>
                 <p>Jaguar Shoes: Headline Show</p>
                 <p>Jaguar Shoes - 15th August</p>
